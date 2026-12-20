@@ -168,3 +168,6 @@ npm run build        # Builds production bundle into client/dist
 - **Privacy-scoped scores:** Reliability scores are visible only inside your accepted friend circle—never public.
 - **Standalone MongoDB fallback:** Multi-document transactions require a replica set (Atlas or `docker compose up -d`). On standalone local MongoDB, writes fall back cleanly without transactions.
 - **UPI links on desktop:** `upi://pay?...` links launch GPay/PhonePe directly on mobile devices; on desktop they depend on OS protocol handlers (users can copy the UPI ID in one click).
+
+## License
+**All Rights Reserved** — see [LICENSE](./LICENSE). Viewing and running this repository is permitted solely for internship evaluation by Frigga Cloud Labs. Any other copying, modification, reuse, or commercial use requires prior written permission from Manas Pankaj Shinde.

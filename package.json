@@ -1,0 +1,16 @@
+{
+  "name": "trustledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GPay-style mutual-confirmation IOU ledger with cycle settlement, reliability scores, and anti-spam protection (MERN).",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "mongo": "node server/scripts/mongo-local.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "npx concurrently -k -n server,client -c cyan,green \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  }
+}

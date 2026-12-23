@@ -20,17 +20,27 @@ export function emitToUsers(userIds, type, payload = {}) {
     const set = clients.get(uid);
     if (!set) continue;
     for (const res of set) {
-      res.write(`data: ${data}\n\n`);
+      try {
+        res.write(`data: ${data}\n\n`);
+      } catch {
+        set.delete(res);
+      }
     }
+    if (set.size === 0) clients.delete(uid);
   }
 }
 
 export function broadcastAll(type, payload = {}) {
   const data = JSON.stringify({ type, payload, ts: Date.now() });
-  for (const set of clients.values()) {
+  for (const [uid, set] of clients.entries()) {
     for (const res of set) {
-      res.write(`data: ${data}\n\n`);
+      try {
+        res.write(`data: ${data}\n\n`);
+      } catch {
+        set.delete(res);
+      }
     }
+    if (set.size === 0) clients.delete(uid);
   }
 }
 
